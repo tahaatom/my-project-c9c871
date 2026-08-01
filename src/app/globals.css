@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #0b0f1a;
+  --bg-panel: #121826;
+  --bg-panel-soft: #161d2e;
+  --border-subtle: #232b3d;
+  --accent: #22c55e;
+  --accent-soft: #16a34a;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: radial-gradient(circle at 20% -10%, #16213a 0%, #0b0f1a 45%, #090c14 100%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3549 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #2c3549;
+  border-radius: 999px;
+}
+
+::selection {
+  background: #22c55e55;
+}
+
+/* فیلدهایی که باید همیشه لاتین/چپ‌چین باشند مثل نماد، ایمیل، اعداد */
+.ltr-field {
+  direction: ltr;
+  text-align: left;
+  font-family: "Courier New", ui-monospace, monospace;
+}
+
+input[type="date"],
+input[type="time"] {
+  direction: ltr;
+  text-align: right;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
